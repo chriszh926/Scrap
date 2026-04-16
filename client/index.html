@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Cache-Control"
+      content="no-store, no-cache, must-revalidate"
+    />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Scrapzone.io</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <div id="overlay">
+        <h1>Scrapzone.io</h1>
+        <p class="tag">Top-down scrap arena. Collect. Upgrade. Drop it all when you die.</p>
+        <label class="name-row">
+          <span>Name</span>
+          <input id="name" maxlength="16" placeholder="Scrapper" autocomplete="off" />
+        </label>
+        <div class="customize-block">
+          <div class="customize-title">Customize</div>
+          <canvas id="customize-preview" width="260" height="56" aria-label="Skin and trail preview"></canvas>
+          <div class="skin-row">
+            <span class="skin-label">Skin</span>
+            <div id="skin-options" class="skin-options" role="group" aria-label="Character skin"></div>
+          </div>
+          <div class="skin-row">
+            <span class="skin-label">Move trail</span>
+            <div id="trail-options" class="skin-options trail-options" role="group" aria-label="Movement trail"></div>
+          </div>
+        </div>
+        <button id="play" type="button">Play</button>
+        <p class="hint">WASD move · mouse aim · tap/hold game to shoot · Space = brake · Shift = 2× move + 2× bullets (costs 2% scrap/s) · scrap = your life & size (start 280) · milestones · rare caches = huge scrap</p>
+      </div>
+      <canvas id="game" width="1200" height="720" aria-label="Game"></canvas>
+      <div id="hud" hidden>
+        <div id="hud-stats"></div>
+        <div id="hud-board"></div>
+        <div id="minimap-wrap"><canvas id="minimap" width="260" height="156"></canvas></div>
+        <div id="hud-achievements" aria-label="Achievements"></div>
+      </div>
+      <div id="milestone-modal" class="milestone-modal" hidden>
+        <div class="milestone-card">
+          <h2>Milestone</h2>
+          <p id="milestone-sub"></p>
+          <div id="milestone-options" class="milestone-options"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
